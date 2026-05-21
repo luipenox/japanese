@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+:root {
+  --bg-deep: #121417;
+  --bg-card: #1c1f24;
+  --primary: #88d4c1; /* The teal from the screenshot */
+  --primary-hover: #6ebca9;
+  --text-main: #ffffff;
+  --text-muted: #9ba1a6;
+  --border: rgba(255, 255, 255, 0.05);
+  --glow: 0 0 20px rgba(136, 212, 193, 0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.header {
+  height: 80px;
+  background: rgba(18, 20, 23, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-pill {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px;
+  border-radius: 100px;
+  gap: 4px;
+}
+
+.nav-pill a {
+  text-decoration: none;
+  color: var(--text-muted);
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-pill a:hover, .nav-pill a.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+/* Learning Card Style from Screenshot */
+.learning-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 3rem; /* Increased padding */
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Space between elements inside card */
+}
+
+.learning-card:hover {
+  border-color: rgba(136, 212, 193, 0.4);
+  box-shadow: 0 0 30px rgba(136, 212, 193, 0.08); /* More subtle glow */
+  transform: translateY(-4px);
+}
+
+.word-kanji {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+}
+
+/* Table Style */
+.dictionary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dictionary-table th {
+  text-align: left;
+  padding: 1rem 1.5rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--border);
+}
+
+.dictionary-table td {
+  padding: 3rem 1.5rem; /* Increased padding to prevent splývání */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  vertical-align: middle;
+}
+
+/* Button - Exact match for "Zahájit studium" */
+.btn-primary {
+  background: #a1e3d3; /* Slightly more pastel teal */
+  color: #1a1d1f;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content; 
+  margin-top: auto;
+  align-self: flex-end; /* Modern pattern: button on the right */
+}
+
+.btn-primary:hover {
+  background: #b5ece0;
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1.2rem;
+}
+
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--primary);
+}
+
+/* Inputs */
+.search-input {
+  background: #1c1f24;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 20px;
+  color: white;
+  width: 100%;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--glow);
+}
+
+/* Word Card - The vertical one on the right */
+.word-focus-card {
+  background: #1c1f24;
+  border-radius: 24px;
+  padding: 2rem;
+  text-align: center;
+  border: 1.5px solid var(--primary);
+  box-shadow: var(--glow);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}

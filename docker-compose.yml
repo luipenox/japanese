@@ -1,0 +1,73 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: japandb
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:6
+    restart: always
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    image: localhost/app:latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/japandb
+      - MONGO_URL=mongodb://mongo:27017
+    depends_on:
+      - db
+      - mongo
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5188:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+
+  scraper:
+    build: ./scraper
+    volumes:
+      - ./scraper:/app
+    environment:
+      - MONGO_URL=mongodb://mongo:27017
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - mongo
+    restart: always
+
+volumes:
+  postgres_data:
+  mongo_data:
+
+  backend:
+    image: localhost/app-backend:latest
+    restart: unless-stopped
+
+  frontend:
+    image: localhost/app-frontend:latest
+    restart: unless-stopped
+
+  scraper:
+    image: localhost/app-scraper:latest
+    restart: unless-stopped

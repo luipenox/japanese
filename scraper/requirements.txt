@@ -1,0 +1,5 @@
+motor
+httpx
+deep-translator
+pymongo
+beautifulsoup4
